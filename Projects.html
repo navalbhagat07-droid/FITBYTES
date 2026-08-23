@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITBYTES — Healthy Cookies for Busy People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFFDF3;
+    --paper-2:#D9EDDF;
+    --card:#FFFFFF;
+    --ink:#3A4A40;
+    --ink-soft:#5D6E63;
+    --gold:#62CE8E;
+    --gold-dark:#3FAE6E;
+    --sage:#6C9B7C;
+    --sage-dark:#527D62;
+    --berry:#62CE8E;
+    --berry-dark:#3FAE6E;
+    --line:#C3DECC;
+    --radius:14px;
+    --shadow: 0 4px 0 var(--ink);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Archivo Black', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+    margin:0;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ============ TOP UTILITY BAR ============ */
+  .topbar{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+  }
+  .topbar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height:34px; overflow:hidden; white-space:nowrap;
+  }
+  .topbar .ticker span{margin-right:36px; opacity:.85;}
+  .topbar .loc{opacity:.85;}
+
+  /* ============ HEADER ============ */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:3px solid var(--ink);
+  }
+  .header-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+    gap:20px;
+  }
+  .logo{
+    display:flex; align-items:baseline; gap:2px;
+    font-family:'Archivo Black', sans-serif;
+    font-size:26px;
+    text-transform:uppercase;
+  }
+  .logo .fit{color:var(--ink);}
+  .logo .bytes{color:var(--sage-dark);}
+  .logo .dot{color:var(--gold); font-family:'Space Mono',monospace;}
+
+  .searchbox{
+    flex:1; max-width:420px;
+    display:flex; align-items:center;
+    background:var(--card);
+    border:2px solid var(--ink);
+    border-radius:30px;
+    padding:6px 6px 6px 18px;
+  }
+  .searchbox input{
+    border:none; background:transparent; outline:none;
+    flex:1; font-family:'Work Sans'; font-size:14px; color:var(--ink);
+  }
+  .searchbox button{
+    background:var(--ink); color:var(--paper);
+    border:none; border-radius:24px;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    font-size:15px;
+  }
+
+  .header-actions{display:flex; align-items:center; gap:18px;}
+  .icon-btn{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:10px; text-transform:uppercase; letter-spacing:.04em;
+    font-weight:600; position:relative;
+  }
+  .icon-glyph{font-size:19px; line-height:1;}
+  .cart-count{
+    position:absolute; top:-8px; right:-10px;
+    background:var(--sage-dark); color:#fff;
+    font-family:'Space Mono'; font-size:10px;
+    border-radius:50%; width:17px; height:17px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--paper);
+  }
+
+  nav.catnav{
+    background:var(--sage); color:#fff;
+    border-bottom:3px solid var(--ink);
+  }
+  nav.catnav .wrap{
+    display:flex; gap:28px; overflow-x:auto;
+    padding:11px 24px;
+    font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em;
+    white-space:nowrap;
+  }
+  nav.catnav a{opacity:.92; border-bottom:2px solid transparent; padding-bottom:2px;}
+  nav.catnav a:hover{opacity:1; border-color:var(--gold);}
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:64px 0 56px;
+    border-bottom:3px dashed var(--ink);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(100deg, var(--paper) 38%, rgba(239,253,243,.55) 62%, rgba(239,253,243,.15) 100%),
+      url('https://images.unsplash.com/photo-1520903366097-883405842889?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+    z-index:0;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    position:relative; z-index:1;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold); color:var(--ink);
+    font-family:'Space Mono'; font-size:12px; font-weight:700;
+    padding:6px 12px; border-radius:20px; border:2px solid var(--ink);
+    margin-bottom:18px;
+  }
+  .hero h1{font-size:56px;}
+  .hero h1 .accent{color:var(--sage-dark);}
+  .hero p.lede{
+    font-size:17px; color:var(--ink-soft); max-width:460px;
+    margin:20px 0 28px; line-height:1.55;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:40px;
+    font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.03em;
+    border:2.5px solid var(--ink);
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:translateY(2px);}
+  .btn-primary{background:var(--gold); color:var(--ink); box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--gold-dark); color:#fff;}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  .receipt{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:6px;
+    padding:22px 20px;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    box-shadow: 8px 8px 0 var(--ink);
+    position:relative;
+    transform:rotate(1.5deg);
+  }
+  .receipt::before, .receipt::after{
+    content:"";
+    position:absolute; left:0; right:0; height:10px;
+    background:
+      radial-gradient(circle at 8px 0, transparent 5px, var(--paper) 5.5px) repeat-x;
+    background-size:16px 10px;
+  }
+  .receipt::before{top:-6px;}
+  .receipt::after{bottom:-6px; transform:rotate(180deg);}
+  .receipt h3{font-size:14px; text-align:center; letter-spacing:.08em; margin-bottom:4px;}
+  .receipt .sub{text-align:center; font-size:11px; opacity:.65; margin-bottom:14px;}
+  .receipt .rline{display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .receipt .rline b{color:var(--sage-dark);}
+  .receipt .total{display:flex; justify-content:space-between; padding-top:10px; margin-top:6px; font-weight:700; font-size:15px;}
+  .receipt .total .val{color:var(--gold-dark);}
+  .receipt .barcode{
+    margin-top:16px; height:34px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px);
+  }
+
+  /* ============ SECTION HEADS ============ */
+  .section{padding:64px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:32px; gap:20px; flex-wrap:wrap;}
+  .section-head h2{font-size:32px;}
+  .section-head .tag{font-family:'Space Mono'; font-size:12px; color:var(--sage-dark); background:#DCE6DC; padding:4px 10px; border-radius:16px; font-weight:700;}
+  .section-sub{color:var(--ink-soft); font-size:14px; max-width:440px; margin-top:8px;}
+
+  /* ============ USP STRIP ============ */
+  .usp-strip{background:var(--ink); color:var(--paper); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);}
+  .usp-strip .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  .usp{padding:26px 18px; border-right:1px solid rgba(239,234,221,.15); text-align:center;}
+  .usp:last-child{border-right:none;}
+  .usp .n{font-family:'Space Mono'; font-size:22px; color:var(--gold); font-weight:700;}
+  .usp .t{font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin-top:4px; opacity:.9;}
+
+  /* ============ PRODUCT GRID ============ */
+  .grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .card{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-5px); box-shadow:6px 6px 0 var(--ink);}
+  .card .badge{
+    position:absolute; top:10px; left:10px; z-index:2;
+    background:var(--gold); border:2px solid var(--ink);
+    font-family:'Space Mono'; font-size:10px; font-weight:700;
+    padding:3px 8px; border-radius:12px; text-transform:uppercase;
+  }
+  .card .badge.spicy{background:var(--sage-dark); color:#fff;}
+  .cookie-art{
+    aspect-ratio:1/0.82;
+    overflow:hidden;
+    background:var(--paper-2);
+    border-bottom:2.5px solid var(--ink);
+  }
+  .cookie-art img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;}
+  .card:hover .cookie-art img{transform:scale(1.05);}
+  .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card-body h4{font-size:15px; font-weight:700; margin:0; text-transform:none;}
+  .rating{font-size:12px; color:var(--sage-dark); font-weight:600;}
+  .nutri-tag{
+    display:flex; gap:10px; font-family:'Space Mono'; font-size:10.5px; color:var(--ink-soft);
+    border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+    padding:6px 0;
+  }
+  .price-row{display:flex; align-items:center; justify-content:space-between; margin-top:auto;}
+  .price{font-family:'Space Mono'; font-weight:700; font-size:17px;}
+  .price .old{font-size:12px; color:var(--ink-soft); text-decoration:line-through; font-weight:400; margin-right:6px;}
+  .add-btn{
+    background:var(--sage); color:#fff; border:2px solid var(--ink);
+    border-radius:20px; padding:8px 16px; font-size:12px; font-weight:700; text-transform:uppercase;
+  }
+  .add-btn:hover{background:var(--sage-dark);}
+  .qty-stepper{
+    display:none; align-items:center; gap:10px;
+    background:var(--ink); color:#fff; border-radius:20px; padding:6px 10px;
+    font-family:'Space Mono'; font-weight:700;
+  }
+  .qty-stepper button{background:none; border:none; color:#fff; font-size:15px; width:18px;}
+  .canteen-tag{font-size:11px; color:var(--ink-soft);}
+  .canteen-tag b{color:var(--ink);}
+
+  /* ============ COMBOS ============ */
+  .combo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .combo-card{
+    background:var(--sage); color:#fff; border-radius:var(--radius);
+    padding:26px 24px; border:2.5px solid var(--ink);
+    display:flex; flex-direction:column; gap:14px;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .combo-card.alt{background:var(--gold); color:var(--ink);}
+  .combo-card.alt .ctag{background:rgba(58,74,64,.12); color:var(--ink);}
+  .combo-card.alt p{color:var(--ink); opacity:.85;}
+  .combo-card.dark{background:var(--ink);}
+  .combo-card .ctag{font-family:'Space Mono'; font-size:11px; background:rgba(255,255,255,.18); display:inline-block; padding:3px 10px; border-radius:12px; width:fit-content;}
+  .combo-card h3{font-size:22px;}
+  .combo-card p{font-size:13px; opacity:.92; line-height:1.5; margin:0;}
+  .combo-price{display:flex; align-items:baseline; gap:8px; margin-top:auto;}
+  .combo-price .now{font-family:'Space Mono'; font-size:26px; font-weight:700;}
+  .combo-price .was{font-size:13px; text-decoration:line-through; opacity:.7;}
+  .combo-card .btn{align-self:flex-start; border-color:#fff; background:#fff; color:var(--ink);}
+  .combo-card.alt .btn{border-color:var(--ink);}
+  .combo-photo{width:100%; aspect-ratio:16/8; border-radius:10px; overflow:hidden; border:2px solid var(--ink);}
+  .combo-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  /* ============ LOCATOR ============ */
+  .locator{background:var(--paper-2); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);}
+  .locator .wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  .locator-form{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+  .locator-form input{
+    flex:1; min-width:200px; padding:13px 16px; border-radius:30px;
+    border:2px solid var(--ink); font-family:'Work Sans'; font-size:14px; background:var(--card);
+  }
+  .locator-result{
+    margin-top:14px; font-family:'Space Mono'; font-size:13px; background:var(--card);
+    border:2px dashed var(--ink); border-radius:10px; padding:12px 16px; display:none;
+  }
+  .campus-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .campus-list li{
+    background:var(--card); border:2px solid var(--ink); border-radius:10px; padding:12px 14px;
+    font-size:13px; font-weight:600;
+  }
+  .campus-list li span{display:block; font-family:'Space Mono'; font-size:11px; font-weight:400; color:var(--sage-dark); margin-top:3px;}
+
+  /* ============ TESTIMONIALS ============ */
+  .reviews-strip{display:flex; gap:18px; overflow-x:auto; padding-bottom:10px;}
+  .review-card{
+    min-width:270px; background:var(--card); border:2px solid var(--ink); border-radius:12px;
+    padding:18px; display:flex; flex-direction:column; gap:10px;
+  }
+  .review-card .stars{color:var(--gold-dark); font-size:14px; letter-spacing:2px;}
+  .review-card p{font-size:13px; line-height:1.5; margin:0; color:var(--ink-soft);}
+  .review-card .who{font-size:12px; font-weight:700; margin-top:auto;}
+  .review-card .who span{display:block; font-weight:400; color:var(--ink-soft); font-family:'Space Mono'; font-size:11px;}
+
+  /* ============ NEWSLETTER ============ */
+  .newsletter{background:var(--ink); color:var(--paper); text-align:center;}
+  .newsletter h2{color:var(--paper); font-size:26px;}
+  .newsletter p{color:#c8c4b3; margin:10px 0 22px;}
+  .newsletter form{display:flex; justify-content:center; gap:10px; flex-wrap:wrap;}
+  .newsletter input{padding:13px 18px; border-radius:30px; border:2px solid var(--paper); min-width:260px; background:transparent; color:var(--paper); font-family:'Work Sans';}
+  .newsletter input::placeholder{color:#a9a58f;}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--paper-2); border-top:3px solid var(--ink); padding:48px 0 20px; font-size:13px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; margin-bottom:36px;}
+  .footer-grid h5{font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:14px; font-weight:800;}
+  .footer-grid ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; color:var(--ink-soft);}
+  .footer-grid ul a:hover{color:var(--sage-dark);}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--ink-soft); font-size:12px;}
+  .footer-brand .logo{font-size:22px; margin-bottom:10px;}
+  .footer-brand p{color:var(--ink-soft); max-width:280px; line-height:1.5;}
+
+  /* ============ CART DRAWER ============ */
+  .overlay{
+    position:fixed; inset:0; background:rgba(32,36,27,.5); z-index:98;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:-420px; width:400px; max-width:92vw; height:100%;
+    background:var(--paper); border-left:3px solid var(--ink); z-index:99;
+    transition:right .3s ease; display:flex; flex-direction:column;
+  }
+  .drawer.open{right:0;}
+  .drawer-head{display:flex; justify-content:space-between; align-items:center; padding:20px; border-bottom:2.5px solid var(--ink);}
+  .drawer-head h3{font-size:20px;}
+  .drawer-head button{background:none; border:none; font-size:22px;}
+  .drawer-body{flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:14px;}
+  .empty-cart{text-align:center; color:var(--ink-soft); margin-top:60px; font-size:14px;}
+  .cart-item{display:flex; gap:12px; border-bottom:1px dashed var(--line); padding-bottom:12px;}
+  .cart-item .ci-art{width:56px; height:56px; background:var(--paper-2); border:2px solid var(--ink); border-radius:8px; flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:22px;}
+  .cart-item .ci-art img{width:100%; height:100%; object-fit:cover;}
+  .cart-item .ci-info{flex:1;}
+  .cart-item .ci-info .nm{font-weight:700; font-size:13px;}
+  .cart-item .ci-info .pr{font-family:'Space Mono'; font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .cart-item .ci-qty{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .cart-item .ci-qty button{width:20px; height:20px; border:1px solid var(--ink); background:var(--card); border-radius:4px; font-size:12px; line-height:1;}
+  .drawer-foot{border-top:2.5px solid var(--ink); padding:18px 20px; background:var(--card);}
+  .drawer-foot .sum-row{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:var(--ink-soft);}
+  .drawer-foot .sum-row.total{color:var(--ink); font-weight:700; font-size:16px; font-family:'Space Mono'; border-top:1px dashed var(--line); padding-top:10px; margin-top:8px;}
+  .checkout-btn{width:100%; margin-top:14px; justify-content:center;}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--paper); padding:12px 22px; border-radius:30px;
+    font-family:'Space Mono'; font-size:13px; z-index:150; opacity:0; transition:all .25s ease; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero h1{font-size:40px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .combo-grid{grid-template-columns:1fr;}
+    .usp-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .usp:nth-child(2){border-right:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .locator .wrap{grid-template-columns:1fr;}
+    .campus-list{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .searchbox{display:none;}
+    .grid{grid-template-columns:1fr 1fr;}
+    .header-actions{gap:12px;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="ticker mono"><span>🎓 STUDENT COMBO ₹99 FOR 6</span><span>🏢 OFFICE PANTRY BOX ₹229</span><span>🚀 SAME-DAY CANTEEN RESTOCK</span></div>
+    <div class="loc mono">📍 Delivering to: Pune Campuses &amp; Offices</div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-row">
+    <a href="#top" class="logo"><span class="fit">FIT</span><span class="bytes">BYTES</span><span class="dot">.</span></a>
+    <div class="searchbox">
+      <input type="text" placeholder="Search cookies, combos, canteens...">
+      <button aria-label="search">🔍</button>
+    </div>
+    <div class="header-actions">
+      <a class="icon-btn" href="#track"><span class="icon-glyph">📦</span>Track Order</a>
+      <a class="icon-btn" href="#login"><span class="icon-glyph">👤</span>Login</a>
+      <button class="icon-btn" id="cartOpenBtn" style="background:none;border:none;">
+        <span class="icon-glyph">🛒</span>Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="catnav">
+    <div class="wrap">
+      <a href="#products">All Cookies</a>
+      <a href="#products">Protein Cookies</a>
+      <a href="#products">Millet &amp; Multigrain</a>
+      <a href="#products">Sugar-Free</a>
+      <a href="#combos">Exam Combos</a>
+      <a href="#combos">Office Boxes</a>
+      <a href="#locator">Find in My Canteen</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">🍪 100% MAIDA-FREE · BAKED FRESH DAILY</div>
+      <h1>Snack Smart.<br>Study &amp; Work <span class="accent">Longer.</span></h1>
+      <p class="lede">FITBYTES makes cheap, genuinely healthy cookies — oats, ragi, millet and protein-packed — sold right where you already are: your college and office canteen. No queues, no guilt, no ₹100 snack bills.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-primary">Order Cookies Now</a>
+        <a href="#locator" class="btn btn-ghost">Find My Canteen</a>
+      </div>
+    </div>
+    <div class="receipt">
+      <h3>FITBYTES · DAILY BYTE</h3>
+      <div class="sub">-- nutrition receipt --</div>
+      <div class="rline"><span>Avg. price / cookie</span><b>₹22</b></div>
+      <div class="rline"><span>Avg. calories</span><b>95 kcal</b></div>
+      <div class="rline"><span>Added sugar</span><b>0–2g</b></div>
+      <div class="rline"><span>Protein boost option</span><b>+6g</b></div>
+      <div class="rline"><span>Canteens serving today</span><b>42</b></div>
+      <div class="total"><span>You save vs. bakery</span><span class="val">~60%</span></div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+</section>
+
+<div class="usp-strip">
+  <div class="wrap">
+    <div class="usp"><div class="n">₹18+</div><div class="t">Starting Price</div></div>
+    <div class="usp"><div class="n">0g</div><div class="t">Maida, Always</div></div>
+    <div class="usp"><div class="n">42</div><div class="t">Campus &amp; Office Counters</div></div>
+    <div class="usp"><div class="n">4.7★</div><div class="t">Rated by 900+ Regulars</div></div>
+  </div>
+</div>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>The Cookie Counter</h2>
+        <p class="section-sub">Every pack lists real numbers — no marketing fluff, just what's in it and what it costs.</p>
+      </div>
+      <span class="tag">SORTED BY POPULAR</span>
+    </div>
+
+    <div class="grid" id="productGrid"><!-- cards injected by JS --></div>
+  </div>
+</section>
+
+<section class="section" id="combos" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Bulk &amp; Combo Boxes</h2>
+        <p class="section-sub">Built for exam weeks, sprint deadlines, and shared desks.</p>
+      </div>
+    </div>
+    <div class="combo-grid">
+      <div class="combo-card">
+        <div class="combo-photo"><img src="https://images.unsplash.com/photo-1588345274200-42aa29063b78?auto=format&fit=crop&w=500&q=70" alt="Exam Week Survival Pack"></div>
+        <span class="ctag mono">STUDENT PICK</span>
+        <h3>Exam Week Survival Pack</h3>
+        <p>6 mixed cookies + 1 protein bite. Fits in your backpack side pocket.</p>
+        <div class="combo-price"><span class="now mono">₹99</span><span class="was">₹135</span></div>
+        <a href="#" class="btn add-to-cart-combo" data-name="Exam Week Survival Pack" data-price="99">Add Combo</a>
+      </div>
+      <div class="combo-card alt">
+        <div class="combo-photo"><img src="https://images.unsplash.com/photo-1671915768480-66538c18eb1a?auto=format&fit=crop&w=500&q=70" alt="Desk-Side Pantry Box"></div>
+        <span class="ctag mono">OFFICE FAVOURITE</span>
+        <h3>Desk-Side Pantry Box</h3>
+        <p>12 assorted cookies for your team's 4pm slump. Shared or solo.</p>
+        <div class="combo-price"><span class="now mono">₹229</span><span class="was">₹310</span></div>
+        <a href="#" class="btn add-to-cart-combo" data-name="Desk-Side Pantry Box" data-price="229">Add Combo</a>
+      </div>
+      <div class="combo-card dark">
+        <div class="combo-photo"><img src="https://images.unsplash.com/photo-1671915768508-74aa5ab4964b?auto=format&fit=crop&w=500&q=70" alt="Monthly Canteen Pass"></div>
+        <span class="ctag mono">BEST VALUE</span>
+        <h3>Monthly Canteen Pass</h3>
+        <p>One cookie a day for 30 days, redeemable at any partner canteen counter.</p>
+        <div class="combo-price"><span class="now mono">₹499</span><span class="was">₹660</span></div>
+        <a href="#" class="btn add-to-cart-combo" data-name="Monthly Canteen Pass" data-price="499">Add Combo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="locator" id="locator">
+  <div class="section wrap">
+    <div>
+      <h2 style="font-size:30px;">Find FITBYTES Near You</h2>
+      <p class="section-sub">Type your college or office name — we'll tell you which canteen counter stocks us (or ships fastest to your block).</p>
+      <div class="locator-form">
+        <input type="text" id="locatorInput" placeholder="e.g. Greenwood College, TechPark Block-3...">
+        <button class="btn btn-primary" id="locatorBtn">Check Availability</button>
+      </div>
+      <div class="locator-result mono" id="locatorResult"></div>
+    </div>
+    <ul class="campus-list">
+      <li>Greenwood College Canteen<span>Counter #2 · Restocked daily 8AM</span></li>
+      <li>Central Library Café<span>Vending unit · 24/7</span></li>
+      <li>TechPark Block-3 Pantry<span>Floor 4 &amp; 7 · Fresh by 10AM</span></li>
+      <li>StartUp Hub Common Kitchen<span>Self-serve fridge</span></li>
+      <li>Riverside University Mess<span>Breakfast counter</span></li>
+      <li>Orbit Coworking Pantry<span>Restocked 2x daily</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>What Regulars Say</h2>
+      </div>
+      <span class="tag">4.7★ · 900+ REVIEWS</span>
+    </div>
+    <div class="reviews-strip" id="reviewsStrip"><!-- injected --></div>
+  </div>
+</section>
+
+<section class="newsletter section">
+  <div class="wrap">
+    <h2>Get ₹20 Off Your First Box</h2>
+    <p>New canteen drops, exam-week combos, and no spam. Unsubscribe anytime.</p>
+    <form onsubmit="return false;">
+      <input type="email" placeholder="you@college.edu or work email">
+      <button class="btn btn-primary" type="submit">Notify Me</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="fit">FIT</span><span class="bytes" style="color:var(--sage-dark)">BYTES</span></div>
+        <p>Affordable, honestly-healthy cookies for students and office employees — sold right where you study and work.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#products">Protein Cookies</a></li>
+          <li><a href="#products">Millet &amp; Multigrain</a></li>
+          <li><a href="#products">Sugar-Free</a></li>
+          <li><a href="#combos">Combo Boxes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#locator">Partner Canteens</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Bulk / Canteen Tie-ups</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FITBYTES. College Project Demo — Not a real store.</span>
+      <span>Made for a JEE... err, DBMS/Web Dev college project 🎓</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button id="cartCloseBtn" aria-label="close">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="empty-cart">Your cart is empty.<br>Add a cookie — it's cheap, promise.</div>
+  </div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal" class="mono">₹0</span></div>
+    <div class="sum-row"><span>Canteen delivery</span><span class="mono">₹0</span></div>
+    <div class="sum-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a href="#" class="btn btn-primary checkout-btn" id="checkoutBtn">Checkout</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+/* ---------- Product photography (Unsplash, free license) ---------- */
+function photoURL(id, w){
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w||500}&q=70`;
+}
+
+const PRODUCTS = [
+  {id:1, name:"Ragi Oats Classic", tag:"BESTSELLER", cal:90, pro:3, price:20, old:28, rating:"4.8★ (212)", photo:"photo-1631311253861-52eaf0337adb", canteen:"Greenwood College"},
+  {id:2, name:"Peanut Butter Protein Crunch", tag:"HIGH PROTEIN", cal:110, pro:6, price:35, old:45, rating:"4.9★ (168)", photo:"photo-1511730609347-730e2da3da59", canteen:"TechPark Pantry"},
+  {id:3, name:"Multigrain Jaggery Bite", tag:null, cal:95, pro:2, price:25, old:32, rating:"4.6★ (94)", photo:"photo-1723585137190-6ebb0afa1de6", canteen:"Central Library Café"},
+  {id:4, name:"Almond Dates Delight", tag:null, cal:120, pro:4, price:40, old:52, rating:"4.9★ (77)", photo:"photo-1635489115465-33a363805585", canteen:"Orbit Coworking"},
+  {id:5, name:"Ragi Choco Chip", tag:"NO MAIDA", cal:100, pro:3, price:30, old:38, rating:"4.7★ (140)", photo:"photo-1645258751218-1a1ddb1630dc", canteen:"Riverside Mess"},
+  {id:6, name:"Millet Jeera Crisp", tag:"SAVOURY", cal:85, pro:2, price:22, old:null, rating:"4.5★ (58)", photo:"photo-1639430539438-acaa7a95b679", canteen:"Greenwood College"},
+  {id:7, name:"Oats Sugar-Free Classic", tag:"DIABETIC-FRIENDLY", cal:88, pro:3, price:28, old:34, rating:"4.7★ (101)", photo:"photo-1757451628318-af04456154e7", canteen:"StartUp Hub"},
+  {id:8, name:"Quinoa Protein Bite", tag:"HIGH PROTEIN", cal:115, pro:7, price:45, old:58, rating:"4.9★ (63)", photo:"photo-1678554500191-3885a6fbf8c2", canteen:"TechPark Pantry"},
+];
+
+const grid = document.getElementById('productGrid');
+PRODUCTS.forEach(p=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML = `
+    ${p.tag ? `<span class="badge ${p.tag==='SAVOURY'?'spicy':''}">${p.tag}</span>` : ''}
+    <div class="cookie-art"><img src="${photoURL(p.photo)}" alt="${p.name}" loading="lazy"></div>
+    <div class="card-body">
+      <h4>${p.name}</h4>
+      <div class="rating">${p.rating}</div>
+      <div class="nutri-tag">
+        <span>${p.cal} kcal</span><span>${p.pro}g protein</span><span>/pack</span>
+      </div>
+      <div class="canteen-tag">Stocked at <b>${p.canteen}</b></div>
+      <div class="price-row">
+        <div class="price">${p.old ? `<span class="old">₹${p.old}</span>`:''}₹${p.price}</div>
+        <button class="add-btn" data-id="${p.id}">Add +</button>
+        <div class="qty-stepper" data-id="${p.id}-stepper">
+          <button class="dec">−</button><span class="qty mono">1</span><button class="inc">+</button>
+        </div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+/* ---------- Cart logic ---------- */
+let cart = {}; // id -> {name, price, qty, art}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const items = Object.values(cart);
+  const countEl = document.getElementById('cartCount');
+  const totalQty = items.reduce((s,i)=>s+i.qty,0);
+  countEl.textContent = totalQty;
+
+  if(items.length===0){
+    body.innerHTML = `<div class="empty-cart">Your cart is empty.<br>Add a cookie — it's cheap, promise.</div>`;
+    foot.style.display='none';
+    return;
+  }
+  foot.style.display='block';
+  body.innerHTML = items.map(i=>`
+    <div class="cart-item">
+      <div class="ci-art">${i.art || '📦'}</div>
+      <div class="ci-info">
+        <div class="nm">${i.name}</div>
+        <div class="pr">₹${i.price} x ${i.qty}</div>
+        <div class="ci-qty">
+          <button data-act="dec" data-key="${i.key}">−</button>
+          <span class="mono">${i.qty}</span>
+          <button data-act="inc" data-key="${i.key}">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const subtotal = items.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+  document.getElementById('cartTotal').textContent = `₹${subtotal}`;
+
+  body.querySelectorAll('button[data-act]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.dataset.key;
+      if(btn.dataset.act==='inc') cart[key].qty++;
+      else { cart[key].qty--; if(cart[key].qty<=0) delete cart[key]; }
+      renderCart();
+    });
+  });
+}
+
+function addToCart(key, name, price, art){
+  if(!cart[key]) cart[key] = {key, name, price, qty:0, art};
+  cart[key].qty++;
+  renderCart();
+  toast(`${name} added to cart`);
+}
+
+grid.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.add-btn');
+  if(!btn) return;
+  const p = PRODUCTS.find(x=>x.id==btn.dataset.id);
+  const art = `<img src="${photoURL(p.photo, 120)}" alt="${p.name}">`;
+  addToCart('p'+p.id, p.name, p.price, art);
+});
+
+document.querySelectorAll('.add-to-cart-combo').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    addToCart('combo-'+btn.dataset.name, btn.dataset.name, parseInt(btn.dataset.price), '📦');
+  });
+});
+
+/* ---------- Drawer open/close ---------- */
+const drawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('overlay');
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+document.getElementById('cartOpenBtn').addEventListener('click', openDrawer);
+document.getElementById('cartCloseBtn').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+document.getElementById('checkoutBtn').addEventListener('click', (e)=>{
+  e.preventDefault();
+  if(Object.keys(cart).length===0) return;
+  toast('✅ Order placed! (demo checkout)');
+  cart = {};
+  renderCart();
+  setTimeout(closeDrawer, 900);
+});
+
+/* ---------- Locator (fake) ---------- */
+const knownCanteens = ["greenwood","techpark","central library","startup hub","riverside","orbit"];
+document.getElementById('locatorBtn').addEventListener('click', ()=>{
+  const val = document.getElementById('locatorInput').value.trim().toLowerCase();
+  const resultBox = document.getElementById('locatorResult');
+  resultBox.style.display='block';
+  if(!val){
+    resultBox.textContent = "> Type a college or office name to check.";
+    return;
+  }
+  const hit = knownCanteens.find(c=>val.includes(c));
+  if(hit){
+    resultBox.textContent = `> MATCH FOUND: FITBYTES counter active near "${val}". Fresh stock restocked daily.`;
+  } else {
+    resultBox.textContent = `> No counter yet at "${val}" — but we deliver in 45 mins. Order online above!`;
+  }
+});
+
+/* ---------- Reviews ---------- */
+const REVIEWS = [
+  {name:"Aditi R.", role:"3rd Year, Greenwood College", stars:5, text:"Actually tastes good AND doesn't crash my energy before my 2pm lecture. Ragi oats is my go-to."},
+  {name:"Rohan M.", role:"Software Engineer, TechPark", stars:5, text:"Kept a box on my desk during release week. Way cheaper than the vending machine junk."},
+  {name:"Sneha K.", role:"MBA Student", stars:4, text:"Sugar-free one is great for my diabetic roommate too. Wish the pack was slightly bigger."},
+  {name:"Karan V.", role:"Product Analyst", stars:5, text:"Quinoa protein bite after gym, ragi choco chip with evening chai. 10/10 combo."},
+  {name:"Meera P.", role:"1st Year, Riverside University", stars:5, text:"₹20 for a cookie that doesn't feel like cardboard health food. Finally."},
+];
+const strip = document.getElementById('reviewsStrip');
+REVIEWS.forEach(r=>{
+  const el = document.createElement('div');
+  el.className='review-card';
+  el.innerHTML = `
+    <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+    <p>"${r.text}"</p>
+    <div class="who">${r.name}<span>${r.role}</span></div>
+  `;
+  strip.appendChild(el);
+});
+</script>
+</body>
+</html>
